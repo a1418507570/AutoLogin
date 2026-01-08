@@ -1,0 +1,5 @@
+{
+  "login_url": "http://YOUR_PORTAL_IP/ac_portal/login.php",
+  "referer_url": "http://YOUR_PORTAL_IP/ac_portal/default/pc.html",
+  "test_url": "https://www.baidu.com"
+}
