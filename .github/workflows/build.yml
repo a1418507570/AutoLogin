@@ -30,9 +30,11 @@ jobs:
           pyinstaller --onefile --windowed --name "ACPortalLogin" --add-data "config.example.json;." main.py
 
       - name: Prepare release files
+        shell: pwsh
         run: |
-          copy config.example.json dist\
-          rename dist\config.example.json config.json
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item -Path "config.example.json" -Destination "dist/config.example.json" -Force
+          Rename-Item -Path "dist/config.example.json" -NewName "config.json" -Force
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
